@@ -6,6 +6,10 @@ engine (128 G20 voices, the H filters, the G05 effects) in the FPGA and all memo
 board is written from MAME's `proteus2k` research driver and the sound engine matches an integer
 model of MAME's sound device bit for bit. No ROMs, operating system or samples are included.
 
+![Front panel on the MiSTer screen](docs/panel.png)
+
+The MiSTer screen while MIDI plays: the front panel (owner's manual p. 21) with the LCD, the firmware's LEDs (control row A-D, MIDI) and the output level meter. Each button shows its keyboard key.
+
 ## Source
 
 The source, the tests and the design notes are in [gmcnaught/synthcores](https://github.com/gmcnaught/synthcores) under
@@ -22,7 +26,7 @@ The source, the tests and the design notes are in [gmcnaught/synthcores](https:/
 | Sound bus, flash SIMMs | unit bench against MAME's handlers and its `p2k::intel_flash`, 3 seeds | identical |
 | Loader, save files | unit benches: downloads by bytes and direct; the save file and flash SIMM files against an hps_io model | identical |
 | User flash SIMM | RENAME FLASH SIMM 106 → 108 run by the OS, in the system bench and on the MiSTer | the written SIMM file equals MAME's byte for byte |
-| Quartus (release build) | `build-rbf.yml`, Quartus Lite 17.0 | 28,066 ALMs (67 %), 245 M10K, 92 DSP; timing met (setup slack: sound/DDR3 clock +1.210 ns, CPU clock +1.267 ns, HDMI +0.827 ns) |
+| Quartus (release build) | `build-rbf.yml`, Quartus Lite 17.0 | 28,117 ALMs (67 %), 300 RAM blocks, 93 DSP; timing met (setup slack: core clocks +0.757 ns and +1.445 ns, HDMI +0.381 ns) |
 | MiSTer | `scripts/mister/smoke.sh`, `scripts/mister/flash_smoke.sh` on the release RBF | main screen 20 s after the MGL with a 34 MB SIMM; MIDI plays (level meter), the Master key works, no sample late; the flash save file written and restored; a flash SIMM file mounted, renamed 106 → 108 by the OS and written back byte-identical to MAME's (SHA-256 ee79865e…b0d7); loading the core over a running P2K boots every time (4 of 4) |
 
 No Proteus 2000 was available: behaviour MAME could not settle is a recorded choice (see
@@ -81,15 +85,16 @@ The tools need Python 3 and run from `tools/`.
    |---|---|---|---|
    | Q | Master | E | Edit |
    | M | Multi | S | Save/Copy |
-   | A | Arp | Space | Audition |
+   | A | Control | Space | Audition |
    | Enter | Home/Enter | ← → | cursor |
    | − = or ↓ ↑ | data entry knob | | |
 
 7. **OSD:** master volume, filter and effects on/off (for comparison), save flash, autosave,
    diagnostics (the CPU's PC and last bus address), reset.
 
-The screen shows the 2 × 24 LCD, the 16 panel LEDs, an output level meter and a status strip
-(green running; the underrun box turns dark red once a sample started late).
+The screen shows the front panel (owner's manual p. 21) with the 2 × 24 LCD, its 14 LEDs lit as the
+firmware drives them and its buttons shown pressed while their keys are held, an output level meter,
+and a status strip (green running; the underrun box turns dark red once a sample started late).
 
 ## Limits
 
